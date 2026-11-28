@@ -1,0 +1,4 @@
+test_*
+!test_*.c
+*.exe
+*.pdb

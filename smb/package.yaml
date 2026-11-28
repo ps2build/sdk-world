@@ -1,0 +1,10 @@
+name: smb
+origin: original
+tier: world
+# SMB1/2/3 client backing functions (PS2-206).
+license: "AFL-2.0"
+
+artifacts:
+  - kind: library
+    target: [iop]
+    include_dirs: [include]

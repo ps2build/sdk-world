@@ -1,0 +1,4 @@
+probe
+conn_test
+*.exe
+*.pdb
