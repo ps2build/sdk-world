@@ -8,4 +8,5 @@ artifacts:
     target: [ee]
     include_dirs: [include]
     headers: [kernel, dmakit]
+    links: [dmakit]
     lib: lib/libgskit.a
