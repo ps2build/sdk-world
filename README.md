@@ -8,4 +8,4 @@ Several packages are based on code from the [ps2dev/ps2sdk-ports](https://github
 
 ## Licensing
 
-Each package's `package.yaml` records its `license:`; licenses vary by package. See the [available packages](https://ps2.techwritescode.dev/guide/available-packages) page for the list.
+Licenses are included per package. Each package's `package.yaml` records its `license:`. See the [available packages](https://ps2.techwritescode.dev/guide/available-packages) page for the list.
