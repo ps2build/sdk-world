@@ -20,8 +20,10 @@ jobs:
           components: toolchain,sdk-core,tools,ninja,llvm-toolchain
 
       - name: Fetch jpeg package
+        env:
+          JPEG_TAG: v1.0.0
         run: |
-          release="$(curl -fsSL https://api.github.com/repos/ps2build/libjpeg-turbo/releases/latest)"
+          release="$(curl -fsSL "https://api.github.com/repos/ps2build/libjpeg-turbo/releases/tags/$JPEG_TAG")"
 
           for pair in packages:gcc packages-llvm:llvm; do
             set="${pair%%:*}"
