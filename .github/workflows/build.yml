@@ -51,6 +51,8 @@ jobs:
             ps2stuff:ps2stuff:v1.0.0
             ps2gl:ps2gl:v1.0.0
             ps2gl:ps2glut:v1.0.0
+            ps2_drivers:ps2_drivers:v1.8.0-ps2build.2
+            SDL2:SDL2:v2.32.10-ps2build.1
         run: |
           for entry in $PACKAGES; do
             repo="${entry%%:*}"
