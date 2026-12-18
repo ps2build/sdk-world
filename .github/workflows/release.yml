@@ -78,6 +78,26 @@ jobs:
             done
           done
 
+      - name: Fetch ogg and vorbis packages
+        # Each entry is <package>:<tag>. These zips contain SDK-rooted paths, for example packages/world/ogg.
+        env:
+          PACKAGES: >-
+            ogg:v2026.11.11
+            vorbis:v2026.11.11
+        run: |
+          for entry in $PACKAGES; do
+            pkg="${entry%%:*}"
+            tag="${entry#*:}"
+
+            for toolchain in gcc llvm; do
+              archive="$RUNNER_TEMP/$pkg-$toolchain.zip"
+              curl -fsSL "https://github.com/ps2build/$pkg/releases/download/$tag/$pkg-$tag-$toolchain.zip" -o "$archive"
+
+              unzip -o -q "$archive" -d /opt/ps2dev
+              rm -f "$archive"
+            done
+          done
+
       - name: Build and install
         run: ps2build install -c ps2workspace.yaml --packages /opt/ps2dev/packages
 
