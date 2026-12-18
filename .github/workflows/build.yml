@@ -44,6 +44,34 @@ jobs:
             rm -f "$archive"
           done
 
+      - name: Fetch world packages
+        # Each entry is <repository>:<package>:<tag>. The release asset is <package>-<tag>-<toolchain>.zip.
+        env:
+          PACKAGES: >-
+            ps2stuff:ps2stuff:v1.0.0
+            ps2gl:ps2gl:v1.0.0
+            ps2gl:ps2glut:v1.0.0
+        run: |
+          for entry in $PACKAGES; do
+            repo="${entry%%:*}"
+            rest="${entry#*:}"
+            pkg="${rest%%:*}"
+            tag="${rest#*:}"
+
+            for pair in packages:gcc packages-llvm:llvm; do
+              set="${pair%%:*}"
+              toolchain="${pair##*:}"
+
+              archive="$RUNNER_TEMP/$pkg-$toolchain.zip"
+              curl -fsSL "https://github.com/ps2build/$repo/releases/download/$tag/$pkg-$tag-$toolchain.zip" -o "$archive"
+
+              dest="/opt/ps2dev/$set/world/$pkg"
+              mkdir -p "$dest"
+              unzip -o -q "$archive" -d "$dest"
+              rm -f "$archive"
+            done
+          done
+
       - name: Build and install
         run: ps2build install -c ps2workspace.yaml --packages /opt/ps2dev/packages
 
