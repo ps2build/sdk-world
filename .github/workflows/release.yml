@@ -54,8 +54,8 @@ jobs:
         # Each entry is <package>:<tag>. These zips contain SDK-rooted paths, for example packages/world/ogg.
         env:
           PACKAGES: >-
-            ogg:v2026.11.11
-            vorbis:v2026.11.11
+            ogg:v2026.12.18
+            vorbis:v2026.12.18
         run: |
           for entry in $PACKAGES; do
             pkg="${entry%%:*}"
