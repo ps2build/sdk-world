@@ -41,7 +41,7 @@ jobs:
               toolchain="${pair##*:}"
 
               archive="$RUNNER_TEMP/$pkg-$toolchain.zip"
-              curl -fsSL "https://github.com/ps2build/$repo/releases/download/$tag/$pkg-$tag-$toolchain.zip" -o "$archive"
+              curl -fsSL --retry 3 --retry-all-errors --connect-timeout 30 "https://github.com/ps2build/$repo/releases/download/$tag/$pkg-$tag-$toolchain.zip" -o "$archive"
 
               dest="/opt/ps2dev/$set/world/$pkg"
               mkdir -p "$dest"
@@ -63,7 +63,7 @@ jobs:
 
             for toolchain in gcc llvm; do
               archive="$RUNNER_TEMP/$pkg-$toolchain.zip"
-              curl -fsSL "https://github.com/ps2build/$pkg/releases/download/$tag/$pkg-$tag-$toolchain.zip" -o "$archive"
+              curl -fsSL --retry 3 --retry-all-errors --connect-timeout 30 "https://github.com/ps2build/$pkg/releases/download/$tag/$pkg-$tag-$toolchain.zip" -o "$archive"
 
               unzip -o -q "$archive" -d /opt/ps2dev
               rm -f "$archive"
