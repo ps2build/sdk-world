@@ -15,39 +15,11 @@ jobs:
           ps2dev: /opt/ps2dev
           components: toolchain,sdk-core,tools,ninja,llvm-toolchain
 
-      - name: Fetch jpeg package
-        env:
-          JPEG_TAG: v1.0.0
-        run: |
-          release="$(curl -fsSL "https://api.github.com/repos/ps2build/libjpeg-turbo/releases/tags/$JPEG_TAG")"
-
-          for pair in packages:gcc packages-llvm:llvm; do
-            set="${pair%%:*}"
-            toolchain="${pair##*:}"
-
-            asset_url="$(printf '%s' "$release" |
-              jq -r --arg tc "$toolchain" '[.assets[] |
-                select(.name | test("^jpeg-.*-" + $tc + "\\.zip$")) |
-                .browser_download_url][0]')"
-
-            if [ -z "$asset_url" ] || [ "$asset_url" = "null" ]; then
-              echo "no jpeg $toolchain release asset found"
-              exit 1
-            fi
-
-            archive="$RUNNER_TEMP/$(basename "$asset_url")"
-            curl -fsSL "$asset_url" -o "$archive"
-
-            dest="/opt/ps2dev/$set/world/jpeg"
-            mkdir -p "$dest"
-            unzip -o -q "$archive" -d "$dest"
-            rm -f "$archive"
-          done
-
       - name: Fetch world packages
         # Each entry is <repository>:<package>:<tag>. The release asset is <package>-<tag>-<toolchain>.zip.
         env:
           PACKAGES: >-
+            libjpeg-turbo:jpeg:v1.0.0
             ps2stuff:ps2stuff:v1.0.0
             ps2gl:ps2gl:v1.0.0
             ps2gl:ps2glut:v1.0.0
