@@ -95,15 +95,15 @@ jobs:
           private-key: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: manifest,api-docs
-          permission-contents: write
+          permission-actions: write
       - name: Update manifest
         env:
           GH_TOKEN: ${{ steps.dispatch-token.outputs.token }}
-        run: gh api repos/ps2build/manifest/dispatches -f event_type=component-released
+        run: gh api repos/ps2build/manifest/actions/workflows/update.yml/dispatches -f ref=main
 
       - name: Update API docs
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ steps.dispatch-token.outputs.token }}
         run: |
-          gh api repos/ps2build/api-docs/dispatches             -f event_type=docs-released             -f 'client_payload[repo]=sdk-world'             -f "client_payload[tag]=$GITHUB_REF_NAME"
+          gh api repos/ps2build/api-docs/actions/workflows/build.yml/dispatches             -f ref=main             -f 'inputs[repo]=sdk-world'             -f "inputs[tag]=$GITHUB_REF_NAME"
